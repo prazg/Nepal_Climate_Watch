@@ -1,0 +1,9 @@
+title,Primary Forest loss in Nepal
+threshold,30
+extent_year,2000
+forest_type,primary_forest
+start_year,2002
+end_year,2025
+date_downloaded,2026-12-29
+metadata,https://api.resourcewatch.org/v1/gfw-metadata/widget_primary_forest_loss
+link,https://globalnaturewatch.org/dashboards/country/NPL/?map=eyJjYW5Cb3VuZCI6dHJ1ZX0%3D

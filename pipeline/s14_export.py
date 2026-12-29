@@ -1,5 +1,6 @@
 """Write forest.json and snow.json from the computed arrays, plus hand-entered official survey figures."""
-import datetime as dt, json
+import csv, datetime as dt, json
+from pathlib import Path
 import numpy as np
 from common import WORK, DATA, write_json, r
 from s10_temperature import trend
@@ -9,11 +10,27 @@ SURVEYS = [[1994, 39.6, "NFI 1994", "forest 29.0 + shrub 10.6"], [2015, 44.74, "
            [2019, 45.33, "NLCMS 2019", "forest and other wooded land"], [2022, 46.08, "NLCMS 2022", "forest 43.38 + other wooded land 2.70"]]
 
 
+# Downloaded by hand from https://globalnaturewatch.org/dashboards/country/NPL/ and kept exactly as received.
+GNW = Path(__file__).parent / "sources" / "gnw_primary_forest_2026-12-29"
+# Tree cover gained 2000-2020, read from the same dashboard on 29 December 2026 (174,007 ha). A different method from loss.
+GAIN_2000_2020_KM2 = 1740
+
+
+def primary():
+    """Loss inside humid primary forest as mapped for 2001. Counted from 2002, because 2001 is the base map."""
+    rows = lambda n: list(csv.DictReader(open(GNW / n, encoding="utf-8"))); k, y = "umd_tree_cover_loss__ha", "umd_tree_cover_loss__year"
+    p = {int(q[y]): float(q[k]) / 100 for q in rows("treecover_loss_in_primary_forests_2001_tropics_only__ha.csv")}
+    a = {int(q[y]): float(q[k]) / 100 for q in rows("treecover_loss__ha.csv")}
+    ext = float(rows("treecover_extent_2000_in_primary_forests_2001_tropics_only__ha.csv")[0]["umd_tree_cover_extent_2000__ha"]) / 100
+    ys = [q for q in sorted(p) if q >= 2002]
+    return {"years": ys, "loss_km2": [r(p[q], 2) for q in ys], "extent_km2": r(ext, 0), "all_loss_km2": [r(a[q], 2) for q in ys]}
+
+
 def main():
     f = np.load(WORK / "forest.npz"); L = f["loss"]; y = f["years"]; nat = L.sum(0)
     write_json("forest.json", {"years": y.tolist(), "loss_km2": [r(v, 1) for v in nat], "canopy2000_km2": r(f["cover"].sum(), 0), "gain_2000_2012_km2": r(f["gain"].sum(), 0),
         "loss_pct": r(100 * nat.sum() / f["cover"].sum(), 2), "d_canopy": [r(v, 0) for v in f["cover"]], "d_loss": [r(v, 2) for v in L.sum(1)],
-        "d_loss_recent": [r(v, 2) for v in L[:, -10:].sum(1)], "surveys": SURVEYS})
+        "d_loss_recent": [r(v, 2) for v in L[:, -10:].sum(1)], "surveys": SURVEYS, "primary": primary(), "gain_2000_2020_km2": GAIN_2000_2020_KM2})
     print("loss", nat.round(1), "pct", 100 * nat.sum() / f["cover"].sum())
     s = np.load(WORK / "snow.npz"); ym = [tuple(t) for t in s["ym"].tolist()]; a = dict(zip(ym, s["area"])); w = []
     for q in range(2001, dt.date.today().year + 1):

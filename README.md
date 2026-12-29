@@ -15,7 +15,7 @@ The page opens with a cloth. Each row is one of Nepal's 77 districts, highest at
 | Freezing line | The height where the yearly average is 0 °C, year by year, on a section through Everest | Derived here from ERA5 |
 | Ice | 3,260 glaciers, yearly gain and loss since 1976; five glaciers measured on the ground; four lakes in 2000 and now | WGMS, NASA |
 | Snow | Winter snow cover since 2001; any day from space | NASA MODIS |
-| Forest | Official surveys, tree-cover loss, fires | FRTC, Hansen/UMD, NASA FIRMS |
+| Forest | Official surveys, tree-cover loss, old-forest loss, fires | FRTC, Hansen/UMD, Global Nature Watch, NASA FIRMS |
 | Carbon | Nepal's share, per person, cooking fuel, fine dust | Global Carbon Project, World Bank |
 | Rain and heat | Monsoon totals, hot days, warm nights | CHIRPS, ERA5 |
 | Future | Four emissions paths to 2100 for temperature, ice, heat and rain | CMIP6, Rounce et al. (2023) |

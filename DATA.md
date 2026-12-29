@@ -13,6 +13,8 @@ Raw downloads are never edited. Each script in `pipeline/` names its source at t
 | Rounce et al. (2023), Science 379, 78–83, gridded by World Bank CCKP | Ice projections | CCKP terms, CC BY 4.0 | https://doi.org/10.1126/science.abo1324 |
 | NASA MOD10CM through GIBS | Snow cover | NASA open data | https://nsidc.org/data/mod10cm |
 | Hansen et al. (2013), version GFC-2025-v1.13 | Tree-cover loss | CC BY 4.0 | https://doi.org/10.1126/science.1244693 |
+| Global Nature Watch (formerly Global Forest Watch), Nepal dashboard | Loss inside humid primary forest, 2002–2025; tree-cover gain 2000–2020 | CC BY 4.0 according to its dataset pages; please check | https://globalnaturewatch.org/dashboards/country/NPL/ |
+| Turubanova et al. (2018), primary humid tropical forests in 2001 | Base map behind the primary-forest figures | Free to use, attribution requested | https://doi.org/10.1088/1748-9326/aacd1c |
 | NASA FIRMS, MODIS Collection 6.1 | Fires | NASA open data | https://firms.modaps.eosdis.nasa.gov/ |
 | CHIRPS by district (WFP, HDX) | Rain | CC BY 4.0 | https://data.humdata.org/dataset/npl-rainfall-subnational |
 | OCHA COD-AB Nepal | District boundaries | CC BY-IGO | https://data.humdata.org/dataset/cod-ab-npl |
@@ -43,6 +45,8 @@ Raw downloads are never edited. Each script in `pipeline/` names its source at t
 **Snow.** GIBS serves lossless palette tiles and publishes the exact colour table, so each pixel decodes to its original whole percent. Winters run November to March. Where a month is missing (six in the whole record), the mean is scaled by that month's usual share. For winter 2025/26 this gives 19% above average; ICIMOD's separate analysis gives 16.3% for the Ganges basin.
 
 **Tree-cover loss.** 30 m pixels with at least 30% canopy in 2000. Regrowth is not subtracted. Detection methods changed after 2011 and 2015, so the series should not be read as a trend.
+
+**Old humid forest.** The files in `pipeline/sources/gnw_primary_forest_2026-12-29/` were downloaded from the Global Nature Watch dashboard on 29 December 2026 and are kept exactly as received. Its yearly total loss matches ours within 0.2 km² in every year. Loss is counted from 2002, because the forest map is for 2001. That map covers humid tropical types only. The monthly refresh does not update these files: download them again each year. Tree-cover gain (174,007 ha, 2000–2020) was read from the same dashboard. It is measured differently from loss, so the two are never subtracted.
 
 **Fires.** Vegetation-type detections with confidence of 30 or more, from 2003, the first full year with both satellites.
 

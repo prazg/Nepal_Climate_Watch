@@ -34,6 +34,10 @@ ok("claim: about half the ice is gone by 2050 on every path", all(40 < q["mass"]
 ok("claim: winter snow has no detectable trend", s["trend"]["p"] > .1, s["trend"]["p"])
 w = {q[0]: q[1] for q in s["winter"]}; ok("claim: 2022 had nearly twice the snow of 2021", 1.7 < w[2022] / w[2021] < 2.1, round(w[2022] / w[2021], 2))
 ok("forest: district losses add up", abs(sum(f["d_loss"]) - sum(f["loss_km2"])) < 2)
+q = f["primary"]; own = dict(zip(f["years"], f["loss_km2"])); pl = sum(q["loss_km2"]); rest = f["canopy2000_km2"] - q["extent_km2"]
+ok("forest: our loss matches Global Nature Watch every year", max(abs(own[k] - v) for k, v in zip(q["years"], q["all_loss_km2"])) < .5)
+ok("forest: old-forest loss is part of all loss", all(0 < a < b for a, b in zip(q["loss_km2"], q["all_loss_km2"])), f"{pl:.1f} km2")
+ok("claim: old humid forest was lost more slowly than the rest", pl / q["extent_km2"] < .75 * (sum(q["all_loss_km2"]) - pl) / rest, f"{100 * pl / q['extent_km2']:.2f}% against {100 * (sum(q['all_loss_km2']) - pl) / rest:.2f}%")
 ok("claim: Nepal emits about 4 of 10,000 tonnes", 3 < e["share"] * 100 < 5, e["share"])
 ok("claim: warm nights rose, hot days did not", mean(t["warmnight_low"][last]) > 1.4 * mean(t["warmnight_low"][b]) and abs(mean(t["hot35_low"][last]) / mean(t["hot35_low"][b]) - 1) < .25)
 ok("rain: plausible national totals", all(900 < v < 2300 for v in r["annual"]))
