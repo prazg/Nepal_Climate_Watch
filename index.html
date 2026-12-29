@@ -17,7 +17,7 @@
 <header class="bar"><div class="wrap">
   <a class="brand" href="#cloth"><span lang="ne">जलवायु</span> Jalvayu Nepal</a>
   <nav aria-label="Sections">
-    <a href="#place" data-t="n_place">My district</a><a href="#ice" data-t="n_ice">Ice</a><a href="#snow" data-t="n_snow">Snow</a><a href="#forest" data-t="n_forest">Forest</a><a href="#carbon" data-t="n_carbon">Carbon</a><a href="#plains" data-t="n_plains">Rain and heat</a><a href="#future" data-t="n_future">Future</a><a href="#policy" data-t="n_policy">Policy</a><a href="#threads" data-t="n_threads">Doubts</a><a href="#lab" data-t="n_lab">Lab</a>
+    <a href="#place" data-t="n_place">My district</a><a href="#ice" data-t="n_ice">Ice</a><a href="#water" data-t="n_water">Lakes</a><a href="#snow" data-t="n_snow">Snow</a><a href="#forest" data-t="n_forest">Forest</a><a href="#carbon" data-t="n_carbon">Carbon</a><a href="#plains" data-t="n_plains">Rain and heat</a><a href="#future" data-t="n_future">Future</a><a href="#policy" data-t="n_policy">Policy</a><a href="#threads" data-t="n_threads">Doubts</a><a href="#lab" data-t="n_lab">Lab</a>
   </nav>
   <div class="seg" role="group" aria-label="Language"><button id="lang-en" aria-pressed="true"><span>English</span></button><button id="lang-ne" lang="ne" aria-pressed="false"><span>नेपाली</span></button></div>
 </div></header>
@@ -68,6 +68,14 @@
   <div class="grid g75">
     <figure><h3 data-t="ice_c1"></h3><p class="sub" data-t="ice_c1s"></p><div id="c-ice"></div><figcaption><span data-t="ice_src"></span><button data-table="ice" data-t="table">See the numbers</button></figcaption></figure>
     <figure><h3 data-t="ice_c2"></h3><p class="sub" data-t="ice_c2s"></p><div class="hb" id="c-field"></div><figcaption><span data-t="field_src"></span><button data-table="field" data-t="table">See the numbers</button></figcaption></figure>
+  </div>
+</div></section>
+
+<section id="water" class="plain"><div class="wrap">
+  <div class="top"><h2 data-t="wa_h"></h2><div class="read" data-read="water"></div></div>
+  <div class="grid g75">
+    <figure><h3 data-t="wa1"></h3><p class="sub" data-t="wa1s"></p><div class="mapbox map lakemap" id="lakemap"></div><div class="keys" id="lakekeys"></div><figcaption><span data-t="wa_src"></span><button data-table="lakes" data-t="table"></button></figcaption></figure>
+    <figure><h3 data-t="wa2"></h3><p class="sub" data-t="wa2s"></p><div id="c-lakes"></div><div class="keys lines" id="chgkeys"></div><figcaption><span data-t="wa_src"></span><button data-table="lakechg" data-t="table"></button></figcaption></figure>
   </div>
   <div class="top" style="margin:56px 0 18px"><h3 style="font-size:clamp(23px,2.6vw,30px)" data-t="lake_h"></h3><p data-t="lake_p"></p></div>
   <div class="row" style="margin-bottom:14px"><div class="seg" role="group" id="lakes" style="flex-wrap:wrap"></div></div>
@@ -131,6 +139,9 @@
   <div class="grid g2 noprint"><div><h3 data-t="po_t" style="margin-bottom:14px"></h3><div class="track" id="track"></div><p class="note" style="margin-top:14px" data-t="po_src"></p></div>
     <div><h3 data-t="po_m" style="margin-bottom:10px"></h3><div id="money"></div>
       <h3 data-t="po_l" style="margin:36px 0 10px"></h3><div class="scroll"><table id="ledger"></table></div><p class="note" style="margin-top:12px" data-t="po_ls"></p></div></div>
+  <div class="noprint" style="margin-top:56px"><h3 style="font-size:clamp(23px,2.6vw,30px)" data-t="wi_h"></h3><p style="margin:6px 0 20px;max-width:68ch" data-t="wi_p"></p>
+    <div class="grid g75"><figure><div class="mapbox map" id="windmap"></div><div class="legend" id="windlegend"></div><figcaption><span data-t="wi_src"></span><button data-table="wind" data-title="wi_h" data-t="table"></button></figcaption></figure>
+      <div><h4 data-t="wi_top" style="margin-bottom:10px"></h4><div class="hb" id="c-wind"></div><p class="note" style="margin-top:14px" data-t="wi_n"></p></div></div></div>
   <div class="noprint" style="margin-top:56px"><h3 style="font-size:clamp(23px,2.6vw,30px)" data-t="br_h"></h3><p style="margin:6px 0 16px" data-t="br_p"></p>
     <div class="row" style="margin-bottom:18px"><label style="flex:0 1 280px"><span data-t="br_for"></span><select id="brfor"></select></label><button class="btn" id="brcopy" data-t="br_copy"></button><button class="btn quiet" id="brprint" data-t="br_print"></button></div></div>
   <article class="brief" id="brief"></article>

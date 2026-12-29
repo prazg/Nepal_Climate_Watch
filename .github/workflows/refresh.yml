@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       all:
-        description: "Also rebuild glaciers, projections and forest loss (large downloads)"
+        description: "Also rebuild glaciers, lakes, wind, projections and forest loss (large downloads)"
         type: boolean
         default: false
 

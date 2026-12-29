@@ -26,6 +26,8 @@ Raw downloads are never edited. Each script in `pipeline/` names its source at t
 | Pyramid Meteorological Network, Salerno et al. (2025) | Station at 5,035 m | CC BY 4.0 | https://doi.org/10.5281/zenodo.15211352 |
 | GHCN-Daily, Kathmandu Airport | City comparison, 1971–2000 | NOAA open data | https://www.ncei.noaa.gov/ |
 | FRTC national surveys (1994, 2015, 2019, 2022) | Forest points | Government of Nepal, typed in by hand | https://frtc.gov.np/ |
+| Rawlins et al. (2026), Glacial Lake Observatory v1.02 | Glacial lakes 2017–2024 | CC BY 4.0 | https://doi.org/10.5281/zenodo.19370146 |
+| Global Wind Atlas 4, Technical University of Denmark with the World Bank Group | Average wind speed by district | CC BY 4.0 | https://globalwindatlas.info |
 | Nepal NDC 3.0 (May 2025) | Targets, costs, losses to 2024 | UNFCCC registry | https://unfccc.int/ |
 | NASA GIBS: Landsat WELD, Harmonized Landsat Sentinel-2 | Lake pictures | NASA open data | https://www.earthdata.nasa.gov/ |
 | AWS Terrain Tiles | Section through Everest | Open, attribution | https://registry.opendata.aws/terrain-tiles/ |
@@ -39,6 +41,10 @@ Raw downloads are never edited. Each script in `pipeline/` names its source at t
 **Freezing line.** For each year, annual mean temperature is regressed on cell elevation above 2,000 m, weighted by area, and solved for 0 °C. Mean r² is 0.97. The Pyramid station's mean of −2.3 °C at 5,035 m implies a line about 550 m higher than ERA5's.
 
 **Glaciers.** All RGI 6.0 glaciers whose centre lies in Nepal, weighted by area. Two outlines that appear twice upstream are averaged. Uncertainty is treated as fully correlated between glaciers.
+
+**Glacial lakes.** Yearly Sentinel-2 outlines (Rawlins et al., 2026, https://doi.org/10.5194/essd-18-5143-2026), kept where the lake lies in Nepal. The number of lakes found varies with cloud, snow and ice (1,277 in 2022, 1,784 in 2024), so changes in area use only the 871 lakes mapped in all eight years. Trends are Theil–Sen slopes with an exact Mann–Kendall test, because eight points are too few for the approximation used elsewhere. The map shows lakes mapped in at least five years and uses the authors' own test for each lake. Checks: the script reproduces the paper's Koshi totals (126.8 and 135.6 km²), and a radar version of the data gives a similar rise (+6.0%). 1,339 of the 1,429 lakes in the [Nepal Cryosphere Inventory](https://prazg.github.io/Nepal_Cryosphere_Inventory/) also appear here; for the 937 that match one to one, areas in 2022 are typically 4% smaller here. The dip in Karnali in 2022 is a mapping gap, not a real loss: a few lakes were outlined at a fraction of their size that year and returned to it in 2023, and the radar version shows no dip. This is not a hazard ranking.
+
+**Wind.** Average modelled wind speed 100 m above ground at 250 m resolution, averaged over each district. It is a long-term mean, not a trend. All land in each district is counted. About 82% of the windiest tenth of the country lies above 4,500 m (elevation from a 2 km grid), so averages for the mountain districts partly reflect ground too high for most building.
 
 **Rain.** Dekads are summed to June–September totals. The national total has no detectable trend. Districts are tested one by one at p < 0.01, because among 77 tests about four would pass 0.05 by chance. CHIRPS is least reliable in the rain shadow (Mustang, Dolpa, Manang), where stations are few.
 

@@ -87,6 +87,8 @@ figcaption button{font:inherit;color:inherit;background:none;border:0;padding:8p
 .map svg{display:block;width:100%;overflow:visible}.map path{stroke:var(--bg);stroke-width:.8;cursor:pointer;vector-effect:non-scaling-stroke}.map path:hover{stroke:var(--ink);stroke-width:1.6}.map path.sel{stroke:var(--ink);stroke-width:2.6}
 .map img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:multiply;opacity:.55}
 :root[data-theme=dark] .map img{opacity:.35}
+.lakemap path{fill:var(--panel);cursor:default}.lakemap circle{stroke:var(--bg);stroke-width:.6;opacity:.92}#windmap path{cursor:default}#windlegend i{width:26px}#windlegend span{padding-inline:6px}
+.keys{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:12px;font-size:15px}.keys span{display:inline-flex;align-items:center;gap:8px}.keys i{width:12px;height:12px;border-radius:50%}.keys.lines i{width:22px;height:0;border-radius:0;border-top:3px solid var(--c)}.keys.lines i.d{border-top-style:dashed}
 .mapbox{position:relative}
 .legend{display:flex;align-items:center;gap:0;font-size:14px;color:var(--mute);margin-top:10px;flex-wrap:wrap}.legend i{width:34px;height:12px}.legend span{padding-inline:8px}
 .card{background:var(--panel);padding:22px clamp(18px,2.4vw,30px) 26px}

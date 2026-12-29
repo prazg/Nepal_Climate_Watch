@@ -13,13 +13,14 @@ The page opens with a cloth. Each row is one of Nepal's 77 districts, highest at
 | The cloth | Temperature of 77 districts, every year since 1950 | ERA5 |
 | My district | Change since the year you were born, on a map and a card you can share | ERA5, CHIRPS, WGMS, Hansen/UMD |
 | Freezing line | The height where the yearly average is 0 °C, year by year, on a section through Everest | Derived here from ERA5 |
-| Ice | 3,260 glaciers, yearly gain and loss since 1976; five glaciers measured on the ground; four lakes in 2000 and now | WGMS, NASA |
+| Ice | 3,260 glaciers, yearly gain and loss since 1976; five glaciers measured on the ground | WGMS |
 | Snow | Winter snow cover since 2001; any day from space | NASA MODIS |
+| Lakes | 1,382 glacial lakes on a map, change since 2017 by river basin, four lakes in 2000 and now | Glacial Lake Observatory, NASA GIBS |
 | Forest | Official surveys, tree-cover loss, old-forest loss, fires | FRTC, Hansen/UMD, Global Nature Watch, NASA FIRMS |
 | Carbon | Nepal's share, per person, cooking fuel, fine dust | Global Carbon Project, World Bank |
 | Rain and heat | Monsoon totals, hot days, warm nights | CHIRPS, ERA5 |
 | Future | Four emissions paths to 2100 for temperature, ice, heat and rain | CMIP6, Rounce et al. (2023) |
-| Policy | NDC 3.0 targets against published figures; a one-page brief for any district | UNFCCC and others |
+| Policy | NDC 3.0 targets against published figures; average wind by district; a one-page brief for any district | UNFCCC, Global Wind Atlas and others |
 | Loose threads | Evidence that does not fit the pattern | DHM, Pyramid station |
 | Lab | Any series, any years: trend, 95% range and p-value, worked out in the browser | All of the above |
 
@@ -40,7 +41,7 @@ Methods, sources and licences are in [DATA.md](DATA.md).
 
 ```bash
 python3 -m http.server 8000          # then open http://localhost:8000
-python3 pipeline/validate.py         # 23 checks on the data and on the claims in the text
+python3 pipeline/validate.py         # 33 checks on the data and on the claims in the text
 node --test tests/*.mjs              # the browser's trend test against the Python one
 pip install -r requirements.txt
 python3 pipeline/run.py              # monthly refresh, a few minutes
