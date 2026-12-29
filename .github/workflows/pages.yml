@@ -31,6 +31,8 @@ jobs:
           ref: main
       - run: python3 pipeline/validate.py
       - run: node --test tests/*.mjs
+      - name: Check every script parses
+        run: for f in assets/js/*.js; do cp "$f" /tmp/check.mjs && node --check /tmp/check.mjs || exit 1; done
       - name: Collect the site files only
         run: |
           mkdir _site
