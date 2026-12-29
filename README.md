@@ -37,12 +37,6 @@ Every section can be read three ways: for everyone, for scientists, for policy m
 
 Methods, sources and licences are in [DATA.md](DATA.md).
 
-## Put it online
-
-1. Push this folder to `prazg/Nepal_Climate_Watch`.
-2. In the repository: Settings, Pages, Source: **GitHub Actions**.
-3. The "Publish site" workflow runs on every push. "Refresh data" runs on the 16th of each month and only commits if all checks pass.
-
 ## Run it on your computer
 
 ```bash
