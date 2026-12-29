@@ -1,0 +1,13 @@
+name: Report a mistake
+description: A wrong number, a wrong word in Nepali or English, or something broken
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What is wrong, description: "Which section, and what it says now" }
+    validations: { required: true }
+  - type: textarea
+    id: right
+    attributes: { label: What it should say, description: "With a source if it is a number" }
+  - type: input
+    id: device
+    attributes: { label: Phone or browser, description: "Only if something looks broken" }

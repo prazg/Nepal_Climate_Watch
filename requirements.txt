@@ -1,0 +1,13 @@
+numpy
+pandas
+scipy
+requests
+pillow
+shapely
+geopandas
+topojson
+rasterio
+omfiles
+fsspec
+s3fs
+pymannkendall

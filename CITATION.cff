@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+title: "Jalvayu Nepal: Nepal climate watch"
+message: "Please cite this site and the original data source of any figure you use (see DATA.md)."
+type: software
+version: "1.0.0"
+date-released: "2026-12-29"
+license: MIT
+repository-code: "https://github.com/prazg/Nepal_Climate_Watch"
+url: "https://prazg.github.io/Nepal_Climate_Watch/"
+authors:
+  - family-names: Ghimire
+    given-names: Prajwal
+    orcid: "https://orcid.org/0000-0003-2884-956X"
+keywords: [Nepal, climate change, glaciers, Himalaya, open data, ERA5]

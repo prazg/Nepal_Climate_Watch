@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+pipeline/cache/raw/
+pipeline/cache/t2m_land/
+pipeline/cache/dem_z9.npy
+pipeline/cache/weights.npz
+pipeline/cache/weights_land.npz
+work/
+_site/

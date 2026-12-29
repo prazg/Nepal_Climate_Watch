@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jalvayu Nepal: Nepal climate watch</title>
+<meta name="claude:search" content="Jalvayu Nepal tracks climate change in Nepal: temperature for all 77 districts since 1950 drawn as a woven cloth, glaciers, snow, forest, fires, rain, heat, emissions and future scenarios. Pick a district and birth year, switch between everyone, scientist and policy readings, English or Nepali, test any trend and copy the data. Also: Nepal climate dashboard, climate observatory.">
+<meta name="description" content="How Nepal's climate has changed since 1950: 77 districts, 3,260 glaciers, snow, forest, rain, heat and carbon. Open data, in English and Nepali.">
+<meta property="og:title" content="Jalvayu Nepal: Nepal climate watch">
+<meta property="og:description" content="77 districts, 76 years, one cloth. How Nepal's climate has changed, with open data and honest uncertainty.">
+<meta property="og:image" content="https://prazg.github.io/Nepal_Climate_Watch/assets/img/social.png">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#place" data-t="skip">Skip to my district</a>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="#cloth"><span lang="ne">जलवायु</span> Jalvayu Nepal</a>
+  <nav aria-label="Sections">
+    <a href="#place" data-t="n_place">My district</a><a href="#ice" data-t="n_ice">Ice</a><a href="#snow" data-t="n_snow">Snow</a><a href="#forest" data-t="n_forest">Forest</a><a href="#carbon" data-t="n_carbon">Carbon</a><a href="#plains" data-t="n_plains">Rain and heat</a><a href="#future" data-t="n_future">Future</a><a href="#policy" data-t="n_policy">Policy</a><a href="#threads" data-t="n_threads">Doubts</a><a href="#lab" data-t="n_lab">Lab</a>
+  </nav>
+  <div class="seg" role="group" aria-label="Language"><button id="lang-en" aria-pressed="true"><span>English</span></button><button id="lang-ne" lang="ne" aria-pressed="false"><span>नेपाली</span></button></div>
+</div></header>
+<main>
+
+<section id="cloth" class="field">
+  <div class="wrap">
+    <div class="hero">
+      <h1 data-t="h1">Nepal is warming fastest where its ice is.</h1>
+      <div class="read"><p data-t="cloth_how"></p></div>
+    </div>
+    <div class="loomhead">
+      <p class="readout" id="readout" aria-live="polite"></p>
+      <label style="flex:0 1 250px"><span data-t="find">Find a district</span><select id="pick"></select></label>
+      <div class="scale" aria-hidden="true"><span data-t="cooler">Cooler</span><i id="ramp"></i><span data-t="warmer">Warmer</span></div>
+    </div>
+    <div class="loom"><canvas id="loom" tabindex="0" role="img" aria-label="Temperature anomaly of 77 districts from 1950 to the latest year"></canvas></div>
+    <figcaption><span data-t="cloth_src"></span><button data-table="cloth" data-t="table">See the numbers</button></figcaption>
+    <dl class="facts" id="facts"></dl>
+    <div class="row" style="margin-top:36px"><div><span class="lens" data-t="lens_label">Explain it for</span>
+      <div class="seg" role="group" id="lens"><button data-lens="c" aria-pressed="true"><span data-t="lens_c">Everyone</span></button><button data-lens="s" aria-pressed="false"><span data-t="lens_s">Scientists</span></button><button data-lens="p" aria-pressed="false"><span data-t="lens_p">Policy makers</span></button></div></div></div>
+  </div>
+  <canvas class="dhaka" id="dhaka" aria-hidden="true" style="display:block;width:100%"></canvas>
+</section>
+
+<section id="place"><div class="wrap">
+  <div class="top"><h2 data-t="place_h">Pull out your own thread</h2><p class="read" data-t="place_p"></p></div>
+  <div class="grid g75">
+    <figure><div class="row" style="margin-bottom:14px"><label style="flex:0 1 330px"><span data-t="map_show">Show on the map</span><select id="mapmode"></select></label></div>
+      <div class="mapbox map" id="map"></div><div class="legend" id="maplegend"></div>
+      <figcaption><span id="mapsrc"></span><button data-table="map" data-t="table">See the numbers</button></figcaption><div class="rank" id="rank"></div></figure>
+    <div class="card" id="card">
+      <div class="grid" style="grid-template-columns:3fr 2fr;gap:12px"><label><span data-t="district">District</span><select id="pick2"></select></label><label><span data-t="born">Year you were born</span><input id="born" type="number" inputmode="numeric" min="1950" max="2016" value="1990"></label></div>
+      <div id="cardbody" style="margin-top:20px"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="line" class="plain"><div class="wrap">
+  <div class="top"><h2 data-t="line_h">The freezing line is climbing</h2><div class="read" data-read="line"></div></div>
+  <figure><div id="section"></div>
+    <div class="row" style="margin-top:8px;flex-wrap:nowrap"><button class="btn" id="play" data-t="play">Play</button><label style="flex:1"><span id="yearout"></span><input id="yr" type="range" min="1950" max="2025" value="2025" step="1"></label></div>
+    <figcaption><span data-t="line_src"></span><button data-table="line" data-t="table">See the numbers</button></figcaption></figure>
+</div></section>
+
+<section id="ice" class="plain"><div class="wrap">
+  <div class="top"><h2 data-t="ice_h"></h2><div class="read" data-read="ice"></div></div>
+  <div class="grid g75">
+    <figure><h3 data-t="ice_c1"></h3><p class="sub" data-t="ice_c1s"></p><div id="c-ice"></div><figcaption><span data-t="ice_src"></span><button data-table="ice" data-t="table">See the numbers</button></figcaption></figure>
+    <figure><h3 data-t="ice_c2"></h3><p class="sub" data-t="ice_c2s"></p><div class="hb" id="c-field"></div><figcaption><span data-t="field_src"></span><button data-table="field" data-t="table">See the numbers</button></figcaption></figure>
+  </div>
+  <div class="top" style="margin:56px 0 18px"><h3 style="font-size:clamp(23px,2.6vw,30px)" data-t="lake_h"></h3><p data-t="lake_p"></p></div>
+  <div class="row" style="margin-bottom:14px"><div class="seg" role="group" id="lakes" style="flex-wrap:wrap"></div></div>
+  <div class="grid g75"><div class="swipe" id="swipe"><div class="now"><img alt=""></div><div class="then"><img alt=""></div><b class="l">2000</b><b class="r"></b><input type="range" min="0" max="100" value="50" id="swipex" aria-label="Slide between 2000 and now"></div>
+    <div><p id="laketext"></p><p class="note" style="margin-top:12px" data-t="lake_src"></p></div></div>
+</div></section>
+
+<section id="snow" class="plain"><div class="wrap">
+  <div class="top"><h2 data-t="snow_h"></h2><div class="read" data-read="snow"></div></div>
+  <div class="grid g2">
+    <figure><h3 data-t="snow_c"></h3><p class="sub" data-t="snow_cs"></p><div id="c-snow"></div><figcaption><span data-t="snow_src"></span><button data-table="snow" data-t="table">See the numbers</button></figcaption></figure>
+    <figure><h3 data-t="sky_h"></h3><p class="sub" data-t="sky_p"></p>
+      <div class="row"><label style="flex:1 1 160px"><span data-t="sky_day"></span><input type="date" id="skyday" min="2000-02-24"></label><label style="flex:1 1 160px"><span data-t="sky_layer"></span><select id="skylayer"><option value="MODIS_Terra_CorrectedReflectance_TrueColor" data-t="sky_l1"></option><option value="MODIS_Terra_NDSI_Snow_Cover" data-t="sky_l2"></option><option value="MODIS_Terra_Land_Surface_Temp_Day" data-t="sky_l3"></option></select></label><button class="btn" id="skygo" data-t="sky_go"></button></div>
+      <div class="sky" id="sky"><p data-t="sky_empty"></p></div></figure>
+  </div>
+</div></section>
+
+<section id="forest" class="field green"><div class="wrap">
+  <div class="top"><h2 data-t="forest_h"></h2><div class="read" data-read="forest"></div></div>
+  <div class="grid g3">
+    <figure><h3 data-t="f1"></h3><p class="sub" data-t="f1s"></p><div id="c-cover"></div><figcaption><span data-t="f1src"></span><button data-table="cover" data-t="table"></button></figcaption></figure>
+    <figure><h3 data-t="f2"></h3><p class="sub" data-t="f2s"></p><div id="c-loss"></div><figcaption><span data-t="f2src"></span><button data-table="loss" data-t="table"></button></figcaption></figure>
+    <figure><h3 data-t="f3"></h3><p class="sub" data-t="f3s"></p><div id="c-fire"></div><figcaption><span data-t="f3src"></span><button data-table="fire" data-t="table"></button></figcaption></figure>
+  </div>
+</div></section>
+
+<section id="carbon"><div class="wrap">
+  <div class="top"><h2 data-t="co_h"></h2><div class="read" data-read="carbon"></div></div>
+  <div class="grid g75">
+    <figure><h3 data-t="co1"></h3><p class="sub" data-t="co1s"></p><div class="sq"><div><canvas id="sq-p"></canvas><p id="sq-pt"></p></div><div><canvas id="sq-c"></canvas><p id="sq-ct"></p></div></div><figcaption><span data-t="co_src"></span></figcaption></figure>
+    <figure><h3 data-t="co2"></h3><p class="sub" data-t="co2s"></p><div class="hb" id="c-peer"></div><figcaption><span data-t="co_src"></span><button data-table="peer" data-t="table"></button></figcaption></figure>
+  </div>
+  <div class="grid g3" style="margin-top:52px">
+    <figure><h3 data-t="co3"></h3><p class="sub" data-t="co3s"></p><div id="c-co2"></div><figcaption><span data-t="co_src"></span><button data-table="co2" data-t="table"></button></figcaption></figure>
+    <figure><h3 data-t="co4"></h3><p class="sub" data-t="co4s"></p><div id="c-cook"></div><figcaption><span data-t="wb_src"></span><button data-table="cook" data-t="table"></button></figcaption></figure>
+    <figure><h3 data-t="co5"></h3><p class="sub" data-t="co5s"></p><div id="c-pm"></div><figcaption><span data-t="wb_src"></span><button data-table="pm" data-t="table"></button></figcaption></figure>
+  </div>
+</div></section>
+
+<section id="plains" class="plain"><div class="wrap">
+  <div class="top"><h2 data-t="pl_h"></h2><div class="read" data-read="plains"></div></div>
+  <div class="grid g2">
+    <figure><h3 data-t="pl1"></h3><p class="sub" data-t="pl1s"></p><div id="c-rain"></div><figcaption><span data-t="rain_src"></span><button data-table="rain" data-t="table"></button></figcaption></figure>
+    <figure><h3 data-t="pl2"></h3><p class="sub" data-t="pl2s"></p><div id="c-hot"></div><figcaption><span data-t="era_src"></span><button data-table="hot" data-t="table"></button></figcaption></figure>
+  </div>
+</div></section>
+
+<section id="future" class="field red"><div class="wrap">
+  <div class="top"><h2 data-t="fu_h"></h2><div class="read" data-read="future"></div></div>
+  <div class="row" style="margin-bottom:22px"><div><span class="lens" data-t="fu_pick"></span><div class="seg" role="group" id="ssp" style="flex-wrap:wrap"></div></div></div>
+  <p id="ssptext" style="margin-bottom:26px"></p>
+  <div class="grid g2">
+    <figure><h3 data-t="fu1"></h3><p class="sub" data-t="fu1s"></p><div id="c-fut"></div><figcaption><span data-t="fu_src"></span><button data-table="fut" data-t="table"></button></figcaption></figure>
+    <figure><h3 data-t="fu2"></h3><p class="sub" data-t="fu2s"></p><div id="c-futice"></div><figcaption><span data-t="fu_src2"></span><button data-table="futice" data-t="table"></button></figcaption></figure>
+  </div>
+  <div class="scroll" style="margin-top:38px"><table id="t-fut"></table></div>
+</div></section>
+
+<section id="policy"><div class="wrap">
+  <div class="top noprint"><h2 data-t="po_h"></h2><p class="read" data-t="po_p"></p></div>
+  <div class="grid g2 noprint"><div><h3 data-t="po_t" style="margin-bottom:14px"></h3><div class="track" id="track"></div><p class="note" style="margin-top:14px" data-t="po_src"></p></div>
+    <div><h3 data-t="po_m" style="margin-bottom:10px"></h3><div id="money"></div>
+      <h3 data-t="po_l" style="margin:36px 0 10px"></h3><div class="scroll"><table id="ledger"></table></div><p class="note" style="margin-top:12px" data-t="po_ls"></p></div></div>
+  <div class="noprint" style="margin-top:56px"><h3 style="font-size:clamp(23px,2.6vw,30px)" data-t="br_h"></h3><p style="margin:6px 0 16px" data-t="br_p"></p>
+    <div class="row" style="margin-bottom:18px"><label style="flex:0 1 280px"><span data-t="br_for"></span><select id="brfor"></select></label><button class="btn" id="brcopy" data-t="br_copy"></button><button class="btn quiet" id="brprint" data-t="br_print"></button></div></div>
+  <article class="brief" id="brief"></article>
+</div></section>
+
+<section id="threads" class="plain"><div class="wrap">
+  <div class="top"><h2 data-t="th_h"></h2><p class="read" data-t="th_p"></p></div>
+  <div class="grid g2" style="margin-bottom:44px">
+    <figure><h3 data-t="th1"></h3><p class="sub" data-t="th1s"></p><div id="c-belt"></div><figcaption><span data-t="belt_src"></span><button data-table="belt" data-t="table"></button></figcaption></figure>
+    <figure><h3 data-t="th2"></h3><p class="sub" data-t="th2s"></p><div id="c-pyr"></div><figcaption><span data-t="pyr_src"></span><button data-table="pyr" data-t="table"></button></figcaption></figure>
+  </div>
+  <div class="knots" id="knots"></div>
+</div></section>
+
+<section id="lab" class="field"><div class="wrap">
+  <div class="top"><h2 data-t="lab_h"></h2><p class="read" data-t="lab_p"></p></div>
+  <div class="grid g75">
+    <div><div class="row"><label style="flex:4 1 280px"><span data-t="lab_s"></span><select id="labs"></select></label><label style="flex:1 1 90px"><span data-t="lab_a"></span><input type="number" id="laba"></label><label style="flex:1 1 90px"><span data-t="lab_b"></span><input type="number" id="labb"></label></div>
+      <div id="c-lab" style="margin-top:20px"></div></div>
+    <div><p id="labout" style="font-size:19px" aria-live="polite"></p><div class="row" style="margin-top:18px"><button class="btn" id="labcsv" data-t="lab_csv"></button><button class="btn quiet" id="labcite" data-t="lab_cite"></button></div><p class="note" style="margin-top:18px" data-t="lab_m"></p></div>
+  </div>
+  <div style="margin-top:58px"><h3 data-t="rec_h"></h3><p class="sub note" style="margin-bottom:12px" data-t="rec_p"></p><div class="scroll"><table id="t-rec"></table></div></div>
+  <div style="margin-top:58px"><h3 data-t="src_h" style="margin-bottom:8px"></h3><div class="scroll"><table id="t-src"></table></div></div>
+</div></section>
+</main>
+
+<footer class="field" style="border-top:1px solid #3e5db0;padding-block:44px"><div class="wrap cols">
+  <div><p data-t="ft_a"></p><p class="note" style="margin-top:12px" data-t="ft_b"></p><p class="note" style="margin-top:12px" id="built"></p></div>
+  <div><h3 data-t="ft_s"></h3><ul><li><a href="https://prazg.github.io/Nepal_Cryosphere_Inventory/">Nepal Cryosphere Inventory</a></li><li><a href="https://prazg.github.io/Nepal_TRAYA/">TRĀYA early warning</a></li><li><a href="https://prazg.github.io/Nepal_Open_Observatory/">Prakriti Nepal</a></li><li><a href="https://prazg.github.io/Nepal_Quake_Watch/">Nepal Quake Watch</a></li></ul></div>
+  <div><h3 data-t="ft_g"></h3><ul><li><a href="https://github.com/prazg/Nepal_Climate_Watch" data-t="ft_code"></a></li><li><a href="https://github.com/prazg/Nepal_Climate_Watch/issues" data-t="ft_err"></a></li><li><a href="https://buymeacoffee.com/PrajwalGhimire" data-t="ft_bmc"></a></li></ul></div>
+</div></footer>
+<dialog id="dlg"><div class="in"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h3 id="dlgh"></h3><div class="row"><button class="btn quiet" id="dlgcopy" data-t="copycsv"></button><button class="btn" id="dlgx" data-t="close"></button></div></div><div class="scroll" id="dlgt"></div></div></dialog>
+<noscript><p style="padding:20px">This page draws its charts with JavaScript. The data files are in the data folder of the repository.</p></noscript>
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
