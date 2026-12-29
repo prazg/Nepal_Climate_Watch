@@ -33,7 +33,6 @@ Every section can be read three ways: for everyone, for scientists, for policy m
 - **Before about 1979** there were few stations and no satellites. Trends quoted on the page start in 1975.
 - **Three things have no detectable trend** and are described that way: winter snow cover, national monsoon rain and fire counts. Rain is falling in four far-northern districts.
 - **District figures are grid averages.** Check them against DHM station records before using them for design.
-- **The Nepali text has not had a second reader yet.** Corrections are welcome.
 
 Methods, sources and licences are in [DATA.md](DATA.md).
 
